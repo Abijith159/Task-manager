@@ -1,0 +1,229 @@
+<html>
+ <head>
+  <title>
+   Team Members
+  </title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Added Google Fonts for "Poppins" -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=task_alt" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=assignment_turned_in" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=logout" />
+  <style>
+   body {
+            font-family: 'Poppins', Arial, sans-serif; /* Updated font-family to match the image */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            height: 100vh;
+            background-color: #f5f5f5;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+        .sidebar img {
+            width: 20px;
+            margin-right: 10px;
+        }
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            color: #000;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500; /* Added font-weight for better readability */
+        }
+        .sidebar a.active {
+            color: #ff0000;
+        }
+        .sidebar a:hover {
+            color: #ff0000;
+        }
+        .sidebar .logout {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+        }
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+        .content .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .content .header input {
+            padding: 10px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: 'Poppins', Arial, sans-serif; /* Ensures consistent font style */
+        }
+        .content .header .user-icon {
+            font-size: 24px;
+        }
+        .content .team-members {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .content .team-members h2 {
+            margin-top: 0;
+            font-weight: 600; /* Bold heading for better emphasis */
+        }
+        .content .team-members table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .content .team-members table th, .content .team-members table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ccc;
+            font-family: 'Poppins', Arial, sans-serif; /* Consistent font style */
+        }
+        .content .team-members table th {
+            background-color: #f0f0f0;
+            font-weight: 500; /* Slightly bold for table headers */
+        }
+        .content .team-members table td a {
+            color: #ff00ff;
+            text-decoration: none;
+        }
+        .content .team-members table td a.delete {
+            color: #ff0000;
+        }
+        .content .team-members .add-user {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 10px;
+        }
+        .content .team-members .add-user button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Poppins', Arial, sans-serif; /* Consistent font style */
+            font-weight: 500; /* Slightly bold for buttons */
+        }
+        .content .team-members .add-user button:hover {
+            background-color: #0056b3;
+        }
+  </style>
+ </head>
+ <body>
+  <div class="sidebar">
+   <a class="active" href="#">
+    <i class="fa-solid fa-house"></i>
+    Dashboard
+   </a>
+   <a href="#">
+    <i class="fa-solid fa-people-group"></i>
+    Team Members
+   </a>
+   <a href="#">
+    <span class="material-symbols-outlined"> assignment_turned_in </span>
+    Assigned
+   </a>
+   <a href="#">
+    <i class="fa-solid fa-pen-to-square"></i>
+    Ongoing
+   </a>
+   <a href="#">
+    <span class="material-symbols-outlined">task_alt</span>
+    Completed
+   </a>
+   <a class="logout" href="#">
+    <span class="material-symbols-outlined"></span>logout</span>
+    Logout
+   </a>
+  </div>
+  <div class="content">
+   <div class="header">
+    <input placeholder="Search" type="text"/>
+    <i class="fas fa-user-circle user-icon">
+    </i>
+   </div>
+   <div class="team-members">
+    <div class="add-user">
+     <button>
+      <i class="fas fa-plus">
+      </i>
+      ADD USER
+     </button>
+    </div>
+    <h2>
+     Team Members
+    </h2>
+    <table>
+     <thead>
+      <tr>
+       <th>
+        Full Name
+       </th>
+       <th>
+        Email Id
+       </th>
+       <th>
+        Role
+       </th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr>
+       <td>
+        Suresh Kumar
+       </td>
+       <td>
+        principal@kgkite.ac.in
+       </td>
+       <td>
+        Principal
+       </td>
+       <td>
+        <a href="#">
+         Edit
+        </a>
+       </td>
+       <td>
+        <a class="delete" href="#">
+         Delete
+        </a>
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Anandhi
+       </td>
+       <td>
+        anandhi@kgkite.ac.in
+       </td>
+       <td>
+        Head of Department
+       </td>
+       <td>
+        <a href="#">
+         Edit
+        </a>
+       </td>
+       <td>
+        <a class="delete" href="#">
+         Delete
+        </a>
+       </td>
+      </tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+ </body>
+</html>

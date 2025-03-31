@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assigned</title>
+    <!-- Google Fonts for "Poppins" -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', Arial, sans-serif; /* Modern font for a clean look */
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9; /* Light background for a professional look */
+            display: flex;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            height: 100vh;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            color: #000;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .sidebar a.active {
+            color: #ff0000;
+        }
+
+        .sidebar a:hover {
+            color: #ff0000;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .content .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .content .header input {
+            padding: 10px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .content .header .user-icon {
+            font-size: 24px;
+        }
+
+        .content .assigned {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .content .assigned h2 {
+            margin-top: 0;
+            font-weight: 600;
+        }
+
+        .content .assigned table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .content .assigned table th, .content .assigned table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .content .assigned table th {
+            background-color: #f5f5f5;
+            font-weight: 500;
+        }
+
+        .content .assigned table td a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .content .assigned table td a.delete {
+            color: #ff0000;
+        }
+
+        .content .assigned .add-task {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 10px;
+        }
+
+        .content .assigned .add-task button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .content .assigned .add-task button:hover {
+            background-color: #0056b3;
+        }
+
+        .priority-high {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .priority-medium {
+            color: #ff9800;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <a href="#" class="active">Dashboard</a>
+        <a href="#">Team Members</a>
+        <a href="#">Assigned</a>
+        <a href="#">To Do</a>
+        <a href="#">Ongoing</a>
+        <a href="#">Completed</a>
+        <a href="#" class="logout">Logout</a>
+    </div>
+    <div class="content">
+        <div class="header">
+            <input type="text" placeholder="Search">
+            <i class="fas fa-user-circle user-icon"></i>
+        </div>
+        <div class="assigned">
+            <div class="add-task">
+                <button>+ ADD TASK</button>
+            </div>
+            <h2>Assigned</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task no</th>
+                        <th>Task Title</th>
+                        <th>Priority</th>
+                        <th>Assigned to</th>
+                        <th>Task Status</th>
+                        <th>Opened on</th>
+                        <th>Closes on</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Title 1</td>
+                        <td><span class="priority-high">High</span></td>
+                        <td>Principal</td>
+                        <td>Ongoing</td>
+                        <td>22-02-2025</td>
+                        <td>23-02-2025</td>
+                        <td>
+                            <a href="#">VIEW</a>
+                            <a href="#">EDIT</a>
+                            <a href="#" class="delete">DELETE</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Title 2</td>
+                        <td><span class="priority-medium">Medium</span></td>
+                        <td>HOD-CSBS</td>
+                        <td>To do</td>
+                        <td>24-02-2025</td>
+                        <td>27-02-2025</td>
+                        <td>
+                            <a href="#">VIEW</a>
+                            <a href="#">EDIT</a>
+                            <a href="#" class="delete">DELETE</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Title 3</td>
+                        <td><span class="priority-medium">Medium</span></td>
+                        <td>HOD-MECH</td>
+                        <td>To do</td>
+                        <td>24-02-2025</td>
+                        <td>27-02-2025</td>
+                        <td>
+                            <a href="#">VIEW</a>
+                            <a href="#">EDIT</a>
+                            <a href="#" class="delete">DELETE</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

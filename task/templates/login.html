@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Task Manager</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <style>
+      body {
+        background: linear-gradient(135deg, #f0faff, #d6edff, #b3e0ff);/* Subtle gradient matching the login box */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+      .login-card {
+        background: linear-gradient(135deg, #e0f7ff, #80caff);
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0, 105, 204, 0.2);
+        padding: 30px;
+        width: 100%;
+        max-width: 400px;
+        color: #333;
+      }
+      .btn-primary {
+        background-color: #0056b3;
+        border: none;
+        border-radius: 25px;
+        padding: 10px 30px;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+      .btn-primary:hover {
+        background-color: #003d7a;
+        transform: translateY(-2px);
+      }
+      .form-control {
+        border-radius: 25px;
+        padding: 12px 20px;
+        border: 1px solid #ced4da;
+      }
+      .form-control:focus {
+        border-color: #0056b3;
+        box-shadow: 0 0 0 0.2rem rgba(0, 86, 179, 0.25);
+      }
+      .register-link {
+        color: #0056b3;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .register-link:hover {
+        color: #003d7a;
+        text-decoration: underline;
+      }
+      .form-group label {
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-card">
+      <h2 class="text-center mb-4">User Login</h2>
+      <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="id_username">Email</label>
+          <input type="text" name="username" class="form-control" id="id_username" placeholder="Enter Email" required>
+        </div>
+        <div class="form-group">
+          <label for="id_password">Password</label>
+          <input type="password" name="password" class="form-control" id="id_password" placeholder="Enter Password" required>
+        </div>
+        <div class="text-center mt-4">
+          <button type="submit" class="btn btn-primary">Login</button>
+        </div>
+      </form>
+      <div class="text-center mt-3">
+        <p>Don't have an account? <a href="{% url 'register' %}" class="register-link">Register Here</a></p>
+      </div>
+    </div>
+  </body>
+</html>

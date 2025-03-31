@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Completed</title>
+    <!-- Google Fonts for "Poppins" -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', Arial, sans-serif; /* Modern font for a clean look */
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9; /* Light background for a professional look */
+            display: flex;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            height: 100vh;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            color: #000;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .sidebar a.active {
+            color: #ff0000;
+        }
+
+        .sidebar a:hover {
+            color: #ff0000;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .content .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .content .header input {
+            padding: 10px;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .content .header .user-icon {
+            font-size: 24px;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 10px;
+        }
+
+        .tabs button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-left: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .tabs button.active {
+            background-color: #0056b3;
+        }
+
+        .tabs button:hover {
+            background-color: #0056b3;
+        }
+
+        .table-container {
+            display: none;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border: 2px solid #007bff;
+        }
+
+        .table-container.active {
+            display: block;
+        }
+
+        .table-container h2 {
+            margin-top: 0;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table th {
+            background-color: #f5f5f5;
+            font-weight: 500;
+        }
+
+        .priority-high {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .priority-medium {
+            color: #ff9800;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <a href="#">Dashboard</a>
+        <a href="#">Team Members</a>
+        <a href="#">Assigned</a>
+        <a href="#">To Do</a>
+        <a href="#">Ongoing</a>
+        <a href="#" class="active">Completed</a>
+        <a href="#" class="logout">Logout</a>
+    </div>
+    <div class="content">
+        <div class="header">
+            <input type="text" placeholder="Search">
+            <i class="fas fa-user-circle user-icon"></i>
+        </div>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('assigned')">Assigned</button>
+            <button class="tab-btn" onclick="switchTab('attended')">Attended</button>
+        </div>
+        <div id="assigned" class="table-container active">
+            <h2>Completed</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task no</th>
+                        <th>Task Title</th>
+                        <th>Priority</th>
+                        <th>Assigned to</th>
+                        <th>Opened on</th>
+                        <th>Closed on</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Title 1</td>
+                        <td><span class="priority-high">High</span></td>
+                        <td>Principal</td>
+                        <td>22-02-2025</td>
+                        <td>23-02-2025</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Title 2</td>
+                        <td><span class="priority-medium">Medium</span></td>
+                        <td>HOD-CSBS</td>
+                        <td>24-02-2025</td>
+                        <td>27-02-2025</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Title 3</td>
+                        <td><span class="priority-medium">Medium</span></td>
+                        <td>HOD-MECH</td>
+                        <td>24-02-2025</td>
+                        <td>27-02-2025</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="attended" class="table-container">
+            <h2>Completed</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task no</th>
+                        <th>Task Title</th>
+                        <th>Priority</th>
+                        <th>Assigned by</th>
+                        <th>Opened</th>
+                        <th>Closed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Title 1</td>
+                        <td><span class="priority-high">High</span></td>
+                        <td>CEO</td>
+                        <td>26-02-2025<br>9:00 am</td>
+                        <td>26-02-2025<br>5:00 pm</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Title 2</td>
+                        <td><span class="priority-medium">Medium</span></td>
+                        <td>CEO</td>
+                        <td>28-02-2025</td>
+                        <td>03-03-2025</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Title 3</td>
+                        <td><span class="priority-medium">Medium</span></td>
+                        <td>CEO</td>
+                        <td>06-03-2025</td>
+                        <td>07-03-2025</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        function switchTab(tabId) {
+            // Hide all table containers
+            document.querySelectorAll('.table-container').forEach(container => {
+                container.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show the selected table container
+            document.getElementById(tabId).classList.add('active');
+
+            // Add active class to the clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
