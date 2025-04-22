@@ -1,84 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login | Task Manager</title>
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Login</title>
     <style>
-      body {
-        background: linear-gradient(135deg, #f0faff, #d6edff, #b3e0ff);/* Subtle gradient matching the login box */
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        margin: 0;
-      }
-      .login-card {
-        background: linear-gradient(135deg, #e0f7ff, #80caff);
-        border: none;
-        border-radius: 15px;
-        box-shadow: 0 10px 20px rgba(0, 105, 204, 0.2);
-        padding: 30px;
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: bgAnimation 10s infinite alternate;
+        }
+
+        @keyframes bgAnimation {
+            0% { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); }
+            100% { background: linear-gradient(135deg, #1a1a40, #4b0082, #000000); }
+        }
+
+        .login-box {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            width: 320px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0px 4px 15px rgba(0, 0, 255, 0.4);
+        }
+
+        h2 {
+            font-size: 28px;
+            color: #0ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px #0ff;
+        }
+
+        .tagline {
+            color: #ddd;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #0ff;
+            outline: none;
+            font-size: 16px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        input::placeholder {
+            color: #bbb;
+        }
+
+        input:focus {
+            border: 2px solid #0ff;
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0px 0px 10px #0ff;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            color: white;
+            cursor: pointer;
+            background: linear-gradient(90deg, #0ff, #00f);
+            transition: 0.3s;
+            box-shadow: 0px 4px 10px rgba(0, 255, 255, 0.5);
+        }
+
+        button:hover {
+            background: linear-gradient(90deg, #00f, #ff00ff);
+            box-shadow: 0px 4px 15px rgba(255, 0, 255, 0.7);
+        }
+
+        .notification-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
         width: 100%;
-        max-width: 400px;
-        color: #333;
-      }
-      .btn-primary {
-        background-color: #0056b3;
-        border: none;
-        border-radius: 25px;
-        padding: 10px 30px;
-        font-weight: 600;
-        transition: all 0.3s;
-      }
-      .btn-primary:hover {
-        background-color: #003d7a;
-        transform: translateY(-2px);
-      }
-      .form-control {
-        border-radius: 25px;
-        padding: 12px 20px;
-        border: 1px solid #ced4da;
-      }
-      .form-control:focus {
-        border-color: #0056b3;
-        box-shadow: 0 0 0 0.2rem rgba(0, 86, 179, 0.25);
-      }
-      .register-link {
-        color: #0056b3;
-        text-decoration: none;
-        font-weight: 500;
-      }
-      .register-link:hover {
-        color: #003d7a;
-        text-decoration: underline;
-      }
-      .form-group label {
-        font-weight: 500;
-      }
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        padding: 10px 0;
+        z-index: 1000;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        font-size: 14px;
+    }
+
+    .notification-bar p {
+        margin: 0;
+        padding: 0;
+    }
+
+    .notification-bar p.success {
+        background-color: #4caf50; /* Green for success */
+    }
+
+    .notification-bar p.error {
+        background-color: #f44336; /* Red for error */
+    }
+
+    .notification-bar p.warning {
+        background-color: #ff9800; /* Orange for warning */
+    }
+
+    .notification-bar p.info {
+        background-color: #2196f3; /* Blue for info */
+    }
     </style>
-  </head>
-  <body>
-    <div class="login-card">
-      <h2 class="text-center mb-4">User Login</h2>
-      <form method="post">
-        {% csrf_token %}
-        <div class="form-group">
-          <label for="id_username">Email</label>
-          <input type="text" name="username" class="form-control" id="id_username" placeholder="Enter Email" required>
-        </div>
-        <div class="form-group">
-          <label for="id_password">Password</label>
-          <input type="password" name="password" class="form-control" id="id_password" placeholder="Enter Password" required>
-        </div>
-        <div class="text-center mt-4">
-          <button type="submit" class="btn btn-primary">Login</button>
-        </div>
-      </form>
-      <div class="text-center mt-3">
-        <p>Don't have an account? <a href="{% url 'register' %}" class="register-link">Register Here</a></p>
-      </div>
+</head>
+<body>
+    <!-- Notification Bar for Messages -->
+    {% if messages %}
+    <div class="notification-bar">
+        {% for message in messages %}
+        <p class="{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
     </div>
-  </body>
+    {% endif %}
+
+    <div class="login-box">
+        <h2>🚀 TaskFlow</h2>
+        <p class="tagline">Streamline Your Productivity</p>
+        <form method="post">
+            {% csrf_token %}
+            <label for="id_username"></label>
+            <input type="text" placeholder="username" name="username" id="id_username" required>
+            <label for="id_password"></label>
+            <input type="password" placeholder="password" name="password" id="id_password" required>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+    <script>
+        // Optional: Auto-hide the notification bar after 5 seconds
+        setTimeout(() => {
+            const notificationBar = document.querySelector('.notification-bar');
+            if (notificationBar) {
+                notificationBar.style.display = 'none';
+            }
+        }, 5000); // Hide after 5 seconds
+    </script>
+</body>
 </html>

@@ -1,9 +1,11 @@
 from django.urls import path
-from .views import task_list, add_task, edit_task, delete_task_view
+from .views import login_view, home, add_task, edit_task, delete_task,assigned_tasks
 
 urlpatterns = [
-    path("", task_list, name="task_list"),
+    path("", login_view, name="login"),
+  # Redirect to home after login
     path("add/", add_task, name="add_task"),
-    path("edit/<str:task_id>/", edit_task, name="edit_task"),
-    path("delete/<str:task_id>/", delete_task_view, name="delete_task"),
+    path('assigned_tasks/', assigned_tasks, name='assigned_tasks'),
+    path("edit_task/<str:task_title>/", edit_task, name="edit_task"),
+    path("delete_task/<str:task_title>/", delete_task, name="delete_task"),
 ]

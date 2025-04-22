@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-7u*wqi@^wzgd4oh$*smyq@pbr&czlsu!2ly3f$48)0vzx4nhqg
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+
 
 
 # Application definition
@@ -54,7 +54,7 @@ ROOT_URLCONF = 'task_manager.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+       'DIRS': [BASE_DIR / "task/templates"],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -72,18 +72,31 @@ WSGI_APPLICATION = 'task_manager.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
-
-from pathlib import Path
+import os
 from pymongo import MongoClient
-
+from dotenv import load_dotenv
 # BASE DIR
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv()
+
+MONGO_URI = os.getenv("MONGO_URI")
+MONGO_DB_NAME = os.getenv("MONGO_DB_NAME")
+# Connect to MongoDB
+try:
+    client = MongoClient(MONGO_URI)
+    db = client[MONGO_DB_NAME]
+    DATABASE_CLIENT = client  # Store the client (optional)
+    DATABASE = db
+except Exception as e:
+    raise Exception(f"Failed to connect to MongoDB: {e}")
+
+# Security settings
+SECRET_KEY = os.getenv("SECRET_KEY", "default_secret_key")
+DEBUG = True
+ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "").split(",")
 
 # MongoDB Connection
-MONGO_URI = "mongodb+srv://sabijith159357:ZhqHJELsoFXVcjsW@task.780jh.mongodb.net/?retryWrites=true&w=majority&appName=task"  # Change if using MongoDB Atlas
-MONGO_DB_NAME = "test"
-client = MongoClient(MONGO_URI)
-db = client[MONGO_DB_NAME]
+
 
 
 # Password validation
@@ -128,3 +141,14 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / "db.sqlite3",
+    }
+}
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')

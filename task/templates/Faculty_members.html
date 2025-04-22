@@ -1,229 +1,692 @@
+<!DOCTYPE html>
 <html>
- <head>
-  <title>
-   Team Members
-  </title>
+<head>
+  <title>Team Members</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <!-- Added Google Fonts for "Poppins" -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=task_alt" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=assignment_turned_in" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=logout" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
   <style>
-   body {
-            font-family: 'Poppins', Arial, sans-serif; /* Updated font-family to match the image */
-            margin: 0;
-            padding: 0;
-            display: flex;
-            height: 100vh;
-            background-color: #f5f5f5;
-        }
-        .sidebar {
-            width: 250px;
-            background-color: #fff;
-            padding: 20px;
-            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
-        }
-        .sidebar img {
-            width: 20px;
-            margin-right: 10px;
-        }
-        .sidebar a {
-            display: flex;
-            align-items: center;
-            padding: 10px 0;
-            color: #000;
-            text-decoration: none;
-            font-size: 16px;
-            font-weight: 500; /* Added font-weight for better readability */
-        }
-        .sidebar a.active {
-            color: #ff0000;
-        }
-        .sidebar a:hover {
-            color: #ff0000;
-        }
-        .sidebar .logout {
-            position: absolute;
-            bottom: 20px;
-            width: 100%;
-        }
-        .content {
-            flex: 1;
-            padding: 20px;
-        }
-        .content .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-        .content .header input {
-            padding: 10px;
-            width: 300px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-family: 'Poppins', Arial, sans-serif; /* Ensures consistent font style */
-        }
-        .content .header .user-icon {
-            font-size: 24px;
-        }
-        .content .team-members {
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 5px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        .content .team-members h2 {
-            margin-top: 0;
-            font-weight: 600; /* Bold heading for better emphasis */
-        }
-        .content .team-members table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        .content .team-members table th, .content .team-members table td {
-            padding: 10px;
-            text-align: left;
-            border-bottom: 1px solid #ccc;
-            font-family: 'Poppins', Arial, sans-serif; /* Consistent font style */
-        }
-        .content .team-members table th {
-            background-color: #f0f0f0;
-            font-weight: 500; /* Slightly bold for table headers */
-        }
-        .content .team-members table td a {
-            color: #ff00ff;
-            text-decoration: none;
-        }
-        .content .team-members table td a.delete {
-            color: #ff0000;
-        }
-        .content .team-members .add-user {
-            display: flex;
-            justify-content: flex-end;
-            margin-bottom: 10px;
-        }
-        .content .team-members .add-user button {
-            background-color: #007bff;
-            color: #fff;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-family: 'Poppins', Arial, sans-serif; /* Consistent font style */
-            font-weight: 500; /* Slightly bold for buttons */
-        }
-        .content .team-members .add-user button:hover {
-            background-color: #0056b3;
-        }
+    :root {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --secondary: #f72585;
+      --sidebar-bg: #0f172a;
+      --sidebar-active: #1e293b;
+      --text-light: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border: #1e293b;
+      --success: #10b981;
+      --delete: #ef4444;
+      --border-radius: 12px;
+      --transition: all 0.3s ease;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: var(--transition);
+    }
+    
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: linear-gradient(135deg, #f5f7ff 0%, #eef1f8 100%);
+      color: #1e293b;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+    
+    /* Sidebar styling */
+    .sidebar {
+      width: 260px;
+      background: var(--sidebar-bg);
+      padding: 30px 20px;
+      height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      margin-bottom: 40px;
+      color: white;
+      font-weight: 700;
+      font-size: 24px;
+      padding: 0 10px;
+    }
+    
+    .logo i {
+      font-size: 24px;
+      margin-right: 10px;
+      color: var(--primary);
+    }
+    
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      padding: 12px 15px;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      border-radius: 8px;
+    }
+    
+    .sidebar a i,
+    .sidebar a span.material-symbols-outlined {
+      margin-right: 12px;
+      font-size: 18px;
+    }
+    
+    .sidebar a.active {
+      background: var(--sidebar-active);
+      color: var(--text-light);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .sidebar a:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-light);
+    }
+    
+    .sidebar a.logout {
+      margin-top: auto;
+      color: #94a3b8;
+    }
+    
+    /* Content area styling */
+    .content {
+      flex: 1;
+      margin-left: 260px;
+      padding: 30px;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      position: relative;
+    }
+    
+    .search-container {
+      position: relative;
+      width: 350px;
+    }
+    
+    .search-container i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+    }
+    
+    .search-container input {
+      padding: 14px 20px 14px 45px;
+      width: 100%;
+      border: none;
+      border-radius: var(--border-radius);
+      background-color: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+    }
+    
+    .search-container input:focus {
+      outline: none;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.2);
+    }
+    
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .notification {
+      position: relative;
+      background: white;
+      height: 40px;
+      width: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    
+    .notification i {
+      color: #64748b;
+    }
+    
+    .notification::after {
+      content: '';
+      position: absolute;
+      height: 8px;
+      width: 8px;
+      background: var(--delete);
+      border-radius: 50%;
+      top: 8px;
+      right: 8px;
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      padding: 8px 12px 8px 8px;
+      border-radius: 50px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+    }
+    
+    .user-avatar {
+      height: 38px;
+      width: 38px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+    }
+    
+    /* Team members table */
+    .team-members {
+      background-color: white;
+      padding: 30px;
+      border-radius: var(--border-radius);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    }
+    
+    .team-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 25px;
+      align-items: center;
+    }
+    
+    .team-header h2 {
+      font-size: 24px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    
+    .add-user {
+      display: flex;
+      justify-content: flex-end;
+    }
+    
+    .add-user button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 500;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+      font-family: 'Outfit', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .add-user button:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 12px;
+      margin-top: 10px;
+    }
+    
+    thead tr th {
+      padding: 0 20px 15px 20px;
+      text-align: left;
+      font-weight: 500;
+      color: #64748b;
+      font-size: 14px;
+    }
+    
+    tbody tr {
+      background: #f8fafc;
+      border-radius: var(--border-radius);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    
+    tbody tr:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+    
+    tbody tr td {
+      padding: 16px 20px;
+    }
+    
+    tbody tr td:first-child {
+      border-top-left-radius: var(--border-radius);
+      border-bottom-left-radius: var(--border-radius);
+    }
+    
+    tbody tr td:last-child {
+      border-top-right-radius: var(--border-radius);
+      border-bottom-right-radius: var(--border-radius);
+    }
+    
+    /* Role badges */
+    .role-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    
+    .role-badge.principal {
+      background-color: rgba(99, 102, 241, 0.1);
+      color: var(--primary);
+    }
+    
+    .role-badge.hod {
+      background-color: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+    }
+    
+    /* Action buttons */
+    .action-btn {
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--primary);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 8px;
+      font-family: 'Outfit', sans-serif;
+    }
+    
+    .action-btn:hover {
+      background: rgba(99, 102, 241, 0.2);
+    }
+    
+    .action-btn.delete {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--delete);
+    }
+    
+    .action-btn.delete:hover {
+      background: rgba(239, 68, 68, 0.2);
+    }
+    
+    /* Animation for new entries */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    tbody tr {
+      animation: fadeIn 0.5s ease forwards;
+    }
+    
+    /* Modal Popup Styling */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .modal {
+      background-color: white;
+      border-radius: var(--border-radius);
+      width: 500px;
+      max-width: 90%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      transform: translateY(-20px);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+    
+    .modal-overlay.active .modal {
+      transform: translateY(0);
+    }
+    
+    .modal-header {
+      padding: 20px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .modal-header h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    
+    .close-modal {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 20px;
+      color: #64748b;
+      transition: color 0.2s;
+    }
+    
+    .close-modal:hover {
+      color: var(--delete);
+    }
+    
+    .modal-body {
+      padding: 20px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #334155;
+    }
+    
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      color: #334155;
+      transition: all 0.2s ease;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+    }
+    
+    .modal-footer {
+      padding: 20px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    
+    .btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+      transition: all 0.2s ease;
+      border: none;
+    }
+    
+    .btn-secondary {
+      background-color: #e2e8f0;
+      color: #475569;
+    }
+    
+    .btn-secondary:hover {
+      background-color: #cbd5e1;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    }
   </style>
- </head>
- <body>
+</head>
+<body>
   <div class="sidebar">
-   <a class="active" href="#">
-    <i class="fa-solid fa-house"></i>
-    Dashboard
-   </a>
-   <a href="#">
-    <i class="fa-solid fa-people-group"></i>
-    Team Members
-   </a>
-   <a href="#">
-    <span class="material-symbols-outlined"> assignment_turned_in </span>
-    Assigned
-   </a>
-   <a href="#">
-    <i class="fa-solid fa-pen-to-square"></i>
-    Ongoing
-   </a>
-   <a href="#">
-    <span class="material-symbols-outlined">task_alt</span>
-    Completed
-   </a>
-   <a class="logout" href="#">
-    <span class="material-symbols-outlined"></span>logout</span>
-    Logout
-   </a>
-  </div>
-  <div class="content">
-   <div class="header">
-    <input placeholder="Search" type="text"/>
-    <i class="fas fa-user-circle user-icon">
-    </i>
-   </div>
-   <div class="team-members">
-    <div class="add-user">
-     <button>
-      <i class="fas fa-plus">
-      </i>
-      ADD USER
-     </button>
+    <div class="logo">
+      <i class="fas fa-tasks"></i>
+      <span>TaskFlow</span>
     </div>
-    <h2>
-     Team Members
-    </h2>
-    <table>
-     <thead>
-      <tr>
-       <th>
-        Full Name
-       </th>
-       <th>
-        Email Id
-       </th>
-       <th>
-        Role
-       </th>
-      </tr>
-     </thead>
-     <tbody>
-      <tr>
-       <td>
-        Suresh Kumar
-       </td>
-       <td>
-        principal@kgkite.ac.in
-       </td>
-       <td>
-        Principal
-       </td>
-       <td>
-        <a href="#">
-         Edit
-        </a>
-       </td>
-       <td>
-        <a class="delete" href="#">
-         Delete
-        </a>
-       </td>
-      </tr>
-      <tr>
-       <td>
-        Anandhi
-       </td>
-       <td>
-        anandhi@kgkite.ac.in
-       </td>
-       <td>
-        Head of Department
-       </td>
-       <td>
-        <a href="#">
-         Edit
-        </a>
-       </td>
-       <td>
-        <a class="delete" href="#">
-         Delete
-        </a>
-       </td>
-      </tr>
-     </tbody>
-    </table>
-   </div>
+    <a href="{% url 'dashboard' %}"><i class="fas fa-chart-pie"></i> Dashboard</a>
+    <a href="#" class="active"><i class="fas fa-users"></i>Team Members</a>
+    <a href="{% url 'assigned_tasks' %}"><i class="fas fa-clipboard-list"></i> Assigned</a>
+    <a href="{% url 'ongoing_tasks' %}"><i class="fas fa-spinner"></i> Ongoing</a>
+    <a href="{% url 'completed_tasks' %}"><i class="fas fa-check-double"></i> Completed</a>
+    <a href="{% url 'logout' %}" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div> 
+  <div class="content">
+    <div class="header">
+      <div class="search-container">
+        <form method="get" action="">
+          <i class="fas fa-search"></i>
+          <input type="text" name="q" placeholder="Search for team members" value="{{ query|default:'' }}">
+          <button type="submit" style="display: none;"></button>
+      </form>
+      </div>
+      <div class="user-profile">
+        <div class="user-info">
+          <div class="user-avatar">{{ role|slice:":3"|upper }}</div> <!-- Display the first two letters of the role -->
+          <span>{{ role }}</span> <!-- Display the user's role -->
+        </div>
+      </div>
+    </div>
+    <div class="team-members">
+      <div class="team-header">
+        <h2>Team Members</h2>
+        <div class="add-user">
+          <button id="addUserBtn"><i class="fas fa-plus"></i> ADD USER</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Full Name</th>
+            <th>Email Id</th>
+            <th>Role</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if team_members %}
+              {% for member in team_members %}
+                  <tr>
+                      <td>{{ member.name }}</td>
+                      <td>{{ member.email }}</td>
+                      <td>
+                          <span class="role-badge {{ member.role|lower }}">
+                              {{ member.role|title }}
+                          </span>
+                      </td>
+                      <td>
+                        <a href="{% url 'view_member_tasks' member.name %}" target="_blank" class="action-btn">View</a>
+                      </td>
+                  </tr>
+              {% endfor %}
+          {% else %}
+              <tr>
+                  <td colspan="4">No team members found.</td>
+              </tr>
+          {% endif %}
+      </tbody>
+      </table>
+    </div>
   </div>
- </body>
+  
+  <!-- Add User Modal -->
+  <div class="modal-overlay" id="addUserModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add New User</h3>
+        <button class="close-modal" id="closeModal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="addUserForm">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter full name" required>
+          </div>
+          <div class="form-group">
+            <label for="userId">User ID</label>
+            <input type="text" id="userId" name="userId" placeholder="Enter user ID" required>
+          </div>
+          <div class="form-group">
+            <label for="emailId">Email ID</label>
+            <input type="email" id="emailId" name="emailId" placeholder="Enter email address" required>
+          </div>
+          <div class="form-group">
+            <label for="role">Role</label>
+            <select id="role" name="role" required>
+              <option value="">Select a role</option>
+              <option value="principal">Principal</option>
+              <option value="head">Head Of Department</option>
+              <option value="faculty">Faculty</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="backBtn">Back</button>
+        <button class="btn btn-primary" id="submitBtn">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Modal functionality
+    const addUserBtn = document.getElementById('addUserBtn');
+    const addUserModal = document.getElementById('addUserModal');
+    const closeModal = document.getElementById('closeModal');
+    const backBtn = document.getElementById('backBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const addUserForm = document.getElementById('addUserForm');
+    
+    // Function to open modal
+    addUserBtn.addEventListener('click', function() {
+      addUserModal.classList.add('active');
+      document.body.style.overflow = 'hidden'; // Prevent scrolling
+    });
+    
+    // Functions to close modal
+    function closeModalFunction() {
+      addUserModal.classList.remove('active');
+      document.body.style.overflow = ''; // Enable scrolling
+      addUserForm.reset(); // Reset form
+    }
+    
+    closeModal.addEventListener('click', closeModalFunction);
+    backBtn.addEventListener('click', closeModalFunction);
+    
+    // Click outside to close
+    addUserModal.addEventListener('click', function(e) {
+      if (e.target === addUserModal) {
+        closeModalFunction();
+      }
+    });
+    
+    // Submit form
+    submitBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      // Check if form is valid
+      if (addUserForm.checkValidity()) {
+        // Get form values
+        const fullName = document.getElementById('fullName').value;
+        const emailId = document.getElementById('emailId').value;
+        const role = document.getElementById('role').value;
+        
+        // Create new table row
+        const tableBody = document.querySelector('tbody');
+        const newRow = document.createElement('tr');
+        
+        // Set role badge class based on selected role
+        let roleBadgeClass = role;
+        let roleText = role;
+        
+        // Format role text
+        if (role === 'hod') {
+          roleText = 'Head of Department';
+        } else {
+          roleText = role.charAt(0).toUpperCase() + role.slice(1);
+        }
+        
+        newRow.innerHTML = `
+          <td>${fullName}</td>
+          <td>${emailId}</td>
+          <td><span class="role-badge ${roleBadgeClass}">${roleText}</span></td>
+          <td>
+            <button class="action-btn">Edit</button>
+            <button class="action-btn delete">Delete</button>
+          </td>
+        `;
+        
+        // Add new row to table
+        tableBody.appendChild(newRow);
+        
+        // Close modal
+        closeModalFunction();
+      } else {
+        // Trigger HTML5 validation
+        const submitEvent = new Event('submit', {
+          'bubbles': true,
+          'cancelable': true
+        });
+        addUserForm.dispatchEvent(submitEvent);
+      }
+    });
+    
+    // Add a pulse animation to the add user button
+    addUserBtn.addEventListener('mouseover', function() {
+      this.style.boxShadow = '0 6px 20px rgba(99, 102, 241, 0.5)';
+    });
+    
+    addUserBtn.addEventListener('mouseout', function() {
+      this.style.boxShadow = '0 4px 15px rgba(99, 102, 241, 0.3)';
+    });
+  </script>
+</body>
 </html>

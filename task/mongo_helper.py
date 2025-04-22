@@ -1,8 +1,7 @@
-from django.conf import settings
+from .mongo_client import MongoDBClient
 
-# Access the MongoDB client and database from settings
-client = settings.client
-db = settings.db  # Access MongoDB instance
+# Access the MongoDB database
+db = MongoDBClient.get_db()
 
 def insert_task(task_data):
     """Insert a new task into the MongoDB collection."""
