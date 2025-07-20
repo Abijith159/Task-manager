@@ -126,6 +126,20 @@ def dashboard(request):
         ]
     })
 
+    start_year = datetime(current_date.year, 1, 1)
+    start_month = datetime(current_date.year, current_date.month, 1)
+    start_week =current_date - timedelta(days=current_date.weekday())
+
+    completed_year = db["TASK"].count_documents({
+        "dueEnds": {"$gte": start_year, "$lte": current_date}
+    })
+    completed_month = db["TASK"].count_documents({
+        "dueEnds": {"$gte": start_month, "$lte": current_date}
+    })
+    completed_week = db["TASK"].count_documents({
+        "dueEnds": {"$gte": start_week, "$lte": current_date}
+    })
+
     for task in tasks:
         due_begins = task.get("dueBegins")
         due_ends = task.get("dueEnds")
@@ -152,6 +166,9 @@ def dashboard(request):
         "assigned_tasks": total_tasks - completed_tasks - ongoing_tasks,  # Example calculation
         "priority_counts": priority_counts,
         "close_to_deadline_tasks": close_to_deadline_tasks,  # Pass tasks close to deadline
+        "completed_year":completed_year,
+        "completed_month":completed_month,
+        "completed_week":completed_week,
         "role": user["name"]  # Pass the user's role or name for display
     })
 
