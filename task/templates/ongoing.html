@@ -478,6 +478,15 @@
         <div class="ongoing">
             <div class="ongoing-header">
                 <h2>Ongoing Tasks</h2>
+                <form method="get" action="" style="display: inline-block; margin-left: 20px;">
+                    <select name="status" onchange="this.form.submit()" style="padding: 8px 12px; border-radius: 6px;">
+                        <option value="">All Status</option>
+                        <option value="Ongoing" {% if request.GET.status == "Ongoing" %}selected{% endif %}>Ongoing</option>
+                        <option value="Completed" {% if request.GET.status == "Completed" %}selected{% endif %}>Completed</option>
+                        <option value="Pending" {% if request.GET.status == "Pending" %}selected{% endif %}>Pending</option>
+                    </select>
+                    <input type="hidden" name="q" value="{{ query|default:'' }}">
+                </form>
             </div>
             <table>
                 <thead>

@@ -131,13 +131,25 @@ def dashboard(request):
     start_week =current_date - timedelta(days=current_date.weekday())
 
     completed_year = db["TASK"].count_documents({
-        "dueEnds": {"$gte": start_year, "$lte": current_date}
+        "$and": [
+            {"dueEnds": {"$gte": start_year, "$lte": current_date}},
+            {"status": "Ongoing"},
+            {"assignedTo": obj_user_id}
+            ]
     })
     completed_month = db["TASK"].count_documents({
-        "dueEnds": {"$gte": start_month, "$lte": current_date}
+        "$and": [
+            {"dueEnds": {"$gte": start_month, "$lte": current_date}},
+            {"status": "Ongoing"},
+            {"assignedTo": obj_user_id}
+            ]
     })
     completed_week = db["TASK"].count_documents({
-        "dueEnds": {"$gte": start_week, "$lte": current_date}
+        "$and": [
+            {"dueEnds": {"$gte": start_week, "$lte": current_date}},
+            {"status": "Ongoing"},
+            {"assignedTo": obj_user_id}
+            ]
     })
 
     for task in tasks:
@@ -281,90 +293,83 @@ def view_member_tasks(request, member_id):
 
 
 def assigned_tasks(request):
-    """Render the Assigned Tasks page."""
-
-    user_id = request.session.get("user_id")  # Assuming user_id is stored in the session
+    user_id = request.session.get("user_id")
     user = db["USERS"].find_one({"_id": ObjectId(user_id)})
     role = user["name"] if user else "Unknown Role"
-    if user["role"]=="faculty":
+    if user["role"] == "faculty":
         return redirect("ongoing_tasks")
-    query = request.GET.get("q", "")  # Get the search query from the request
-    if query:
-        # Search for tasks with the query in the title, assignedBy, or assignedTo
-        assigned_tasks = db["TASK"].find({
-            "$and": [
-                {"assignedBy": user["user_id"]},
-                {
-                    "$or": [
-                        {"title": {"$regex": query, "$options": "i"}},  # Case-insensitive search in title
-                        {"assignedTo": {"$regex": query, "$options": "i"}},  # Case-insensitive search in assignedTo
-                        {"status": {"$regex": query, "$options": "i"}}  # Case-insensitive search in status
-                    ]
-                }
-            ]
-        })
-    else:
-        assigned_tasks = list(db["TASK"].find({"assignedBy": user["user_id"]}))
-        for task in assigned_tasks:
-            task["_id"] = str(task["_id"])
+    query = request.GET.get("q", "")
+    status_filter = request.GET.get("status", "")
 
-    return render(request, "assigned.html",{"role":role,"assigned_tasks":assigned_tasks})
+    filter_query = {"assignedBy": user["user_id"]}
+    if status_filter:
+        filter_query["status"] = status_filter
+    else:
+        filter_query["status"] = {"$ne": "Completed"}
+
+    if query:
+        filter_query["$or"] = [
+            {"title": {"$regex": query, "$options": "i"}},
+            {"assignedTo": {"$regex": query, "$options": "i"}},
+            {"status": {"$regex": query, "$options": "i"}}
+        ]
+    assigned_tasks = db["TASK"].find(filter_query)
+    assigned_tasks = list(assigned_tasks)
+    for task in assigned_tasks:
+        task["_id"] = str(task["_id"])
+
+    return render(request, "assigned.html", {"role": role, "assigned_tasks": assigned_tasks})
 
 def ongoing_tasks(request):
-    """Render the Ongoing Tasks page."""
-
-    user_id = request.session.get("user_id")  # Assuming user_id is stored in the session
+    user_id = request.session.get("user_id")
     user = db["USERS"].find_one({"_id": ObjectId(user_id)})
     role = user["name"] if user else "Unknown Role"
 
-    query = request.GET.get("q", "")  # Get the search query from the request
+    query = request.GET.get("q", "")
+    status_filter = request.GET.get("status", "")
 
+    # Filter for assignedTo or forwardedTo
+    base_filter = {
+        "$or": [
+            {"assignedTo": user["user_id"]},
+            {"forwardedTo": user["user_id"]}
+        ]
+    }
+
+    # Build the status filter
+    if status_filter:
+        status_query = {"status": status_filter}
+    else:
+        # Default: show Ongoing and Pending
+        status_query = {"$or": [{"status": "Ongoing"}, {"status": "Pending"}]}
+
+    # Build the search filter
     if query:
-        # Search for tasks with the query in the title
+        search_query = {
+            "$or": [
+                {"title": {"$regex": query, "$options": "i"}},
+                {"assignedBy": {"$regex": query, "$options": "i"}},
+                {"assignedTo": {"$regex": query, "$options": "i"}},
+                {"forwardedTo": {"$regex": query, "$options": "i"}}
+            ]
+        }
         ongoing_tasks = db["TASK"].find({
             "$and": [
-                { "$or":[
-                    {"status": "Ongoing"},
-                    {"status": "Pending"}
-                    ]
-                },
-                {
-                    "$or": [
-                        {"assignedTo": user["user_id"]},
-                        {"forwardedTo": user["user_id"]}
-                    ]
-                },
-                {
-                    "$or": [
-                        {"title": {"$regex": query, "$options": "i"}},  # Case-insensitive search in title
-                        {"assignedBy": {"$regex": query, "$options": "i"}},  # Case-insensitive search in assignedBy
-                        {"assignedTo": {"$regex": query, "$options": "i"}},  # Case-insensitive search in assignedTo
-                        {"forwardedTo": {"$regex": query, "$options": "i"}}  # Case-insensitive search in forwardedTo
-                    ]
-                }
+                status_query,
+                base_filter,
+                search_query
             ]
         })
     else:
-        # Fetch all ongoing tasks where the user is either assignedTo or forwardedTo
         ongoing_tasks = db["TASK"].find({
-            "$and": [ 
-                { "$or":[
-                    {"status": "Ongoing"},
-                    {"status": "Pending"}
-                    ]
-                },
-                {
-                    "$or": [
-                        {"assignedTo": user["user_id"]},
-                        {"forwardedTo": user["user_id"]}
-                    ]
-                }
+            "$and": [
+                status_query,
+                base_filter
             ]
         })
 
     ongoing_tasks = list(ongoing_tasks)
 
-    # Pass the user's role and query to the template
     return render(request, "ongoing.html", {
         "role": role,
         "ongoing_tasks": ongoing_tasks,
